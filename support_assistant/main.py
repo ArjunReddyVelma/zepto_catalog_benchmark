@@ -19,14 +19,19 @@ os.makedirs(DB_DIR, exist_ok=True)
 # ---------------------------------------------------------
 # 1. Custom Local Embedding Function using SentenceTransformer
 # ---------------------------------------------------------
-class LocalEmbeddingFunction:
+from chromadb import EmbeddingFunction, Documents, Embeddings
+
+class LocalEmbeddingFunction(EmbeddingFunction):
     def __init__(self):
         # Load the MiniLM model locally
         self.model = SentenceTransformer("all-MiniLM-L6-v2")
         
-    def __call__(self, input: List[str]) -> List[List[float]]:
+    def __call__(self, input: Documents) -> Embeddings:
         # Encodes the input texts and returns a list of lists of floats
-        return self.model.encode(input).tolist()
+        return self.model.encode(list(input)).tolist()
+        
+    def name(self) -> str:
+        return "local_minilm"
 
 # Initialize ChromaDB Client with local persistence
 chroma_client = chromadb.PersistentClient(path=DB_DIR)
@@ -268,8 +273,8 @@ workflow.add_conditional_edges(
     "classify_intent",
     route_intent,
     {
-        "retrieve_and_answer": "retrieve_and_answer",
-        "direct_answer": "direct_answer"
+        "policy_question": "retrieve_and_answer",
+        "general_question": "direct_answer"
     }
 )
 workflow.add_edge("retrieve_and_answer", END)
