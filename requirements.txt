@@ -1,0 +1,19 @@
+# Module 1 - Data Pipeline
+requests
+beautifulsoup4
+pandas
+numpy
+
+# Module 2 - Analytics Pipeline
+seaborn
+scikit-learn
+joblib
+imbalanced-learn
+matplotlib
+
+# Module 3 - Support Assistant
+chromadb
+sentence-transformers
+langgraph
+fastapi
+uvicorn
