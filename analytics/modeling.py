@@ -297,8 +297,11 @@ def regression_side_task(df):
     
     # Adjusted R2
     n = len(y_test_reg)
-    # Number of features after transformation
-    p = X_train_reg.shape[1] # raw features
+
+    # Get the actual number of features after preprocessing
+    X_train_reg_transformed = reg_pipeline.named_steps['preprocessor'].transform(X_train_reg)
+    p = X_train_reg_transformed.shape[1]
+
     adj_r2 = 1 - (1 - r2) * (n - 1) / (n - p - 1)
     
     print(f"Mean Absolute Error (MAE): {mae:.4f}")
